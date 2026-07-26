@@ -50,6 +50,7 @@ from .openstockdata_provider import (
 )
 from .openstockdata_minute_provider import OpenStockDataMinuteProvider
 from .tushare_provider import TushareProvider
+from .baostock_provider import BaostockProvider
 
 logger = logging.getLogger(__name__)
 
@@ -76,6 +77,7 @@ _PROVIDER_FACTORIES = [
     EastMoneyStockProvider,
     EastMoneyAlternativeProvider,
     UniversalStockProvider,
+    BaostockProvider,
 ]
 
 
@@ -111,6 +113,7 @@ __all__: List[str] = [
     "OPENSTOCKDATA_AVAILABLE",
     "fetch_kline",
     "TushareProvider",
+    "BaostockProvider",
     "EastMoneyDataProvider",
     "SinaDataProvider",
     "TencentDataProvider",

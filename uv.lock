@@ -103,6 +103,19 @@ wheels = [
 ]
 
 [[package]]
+name = "baostock"
+version = "0.9.3"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pandas", version = "2.3.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "pandas", version = "3.0.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/f3/1d/e62f47577d49d5dd98ff20c2e3fccc318e2b7984a06fb9abb9b1136f046c/baostock-0.9.3.tar.gz", hash = "sha256:16699d82d05037a8c133577fcdeb9ac0d5a7f31edc2432c4e883004e0a95e3f7", size = 26798, upload-time = "2026-07-10T06:02:54.081Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d2/16/f28fef16a5d9af31def7435b73efd91ed66b40b9c249387d6c11cdf2ba35/baostock-0.9.3-py3-none-any.whl", hash = "sha256:acbd19403285bc4e254cee8297cf0e2646ae2276e5af7e549deed3988ab02293", size = 51125, upload-time = "2026-07-10T06:02:52.767Z" },
+]
+
+[[package]]
 name = "beautifulsoup4"
 version = "4.15.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1705,7 +1718,7 @@ wheels = [
 
 [[package]]
 name = "stockdata-hub"
-version = "0.1.5"
+version = "0.1.8"
 source = { editable = "." }
 dependencies = [
     { name = "pandas", version = "2.3.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
@@ -1720,10 +1733,14 @@ akshare = [
 ]
 all = [
     { name = "akshare" },
+    { name = "baostock" },
     { name = "cn-a-stock-data" },
     { name = "itick-sdk" },
     { name = "mootdx" },
     { name = "pytdx" },
+]
+baostock = [
+    { name = "baostock" },
 ]
 itick = [
     { name = "itick-sdk" },
@@ -1740,6 +1757,8 @@ openstockdata = [
 requires-dist = [
     { name = "akshare", marker = "extra == 'akshare'" },
     { name = "akshare", marker = "extra == 'all'" },
+    { name = "baostock", marker = "extra == 'all'" },
+    { name = "baostock", marker = "extra == 'baostock'" },
     { name = "cn-a-stock-data", marker = "extra == 'all'" },
     { name = "cn-a-stock-data", marker = "extra == 'openstockdata'" },
     { name = "itick-sdk", marker = "extra == 'all'" },
@@ -1751,7 +1770,7 @@ requires-dist = [
     { name = "pytdx", marker = "extra == 'mootdx'" },
     { name = "requests", specifier = ">=2.25" },
 ]
-provides-extras = ["akshare", "mootdx", "openstockdata", "itick", "all"]
+provides-extras = ["akshare", "mootdx", "openstockdata", "itick", "baostock", "all"]
 
 [[package]]
 name = "tabulate"
